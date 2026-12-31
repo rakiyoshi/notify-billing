@@ -44,7 +44,7 @@ type fakeSSM struct {
 }
 
 func (f fakeSSM) GetParameter(_ context.Context, in *ssm.GetParameterInput, _ ...func(*ssm.Options)) (*ssm.GetParameterOutput, error) {
-	if aws.ToString(in.Name) != "/Slack/test/Billing/WebhookUrl" || !aws.ToBool(in.WithDecryption) {
+	if aws.ToString(in.Name) != "/Slack/Billing/WebhookUrl" || !aws.ToBool(in.WithDecryption) {
 		f.t.Errorf("unexpected GetParameter input: %+v", in)
 	}
 	return &ssm.GetParameterOutput{Parameter: &ssmtypes.Parameter{Value: aws.String(f.url)}}, nil
@@ -55,7 +55,7 @@ func newTestNotifier(t *testing.T, url string) *notifier {
 		ce:               fakeCostExplorer{t},
 		ssm:              fakeSSM{t, url},
 		http:             http.DefaultClient,
-		webhookParamName: "/Slack/test/Billing/WebhookUrl",
+		webhookParamName: "/Slack/Billing/WebhookUrl",
 		now:              func() time.Time { return time.Date(2024, 5, 20, 0, 0, 0, 0, time.UTC) },
 	}
 }
