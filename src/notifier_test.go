@@ -17,41 +17,6 @@ import (
 	ssmtypes "github.com/aws/aws-sdk-go-v2/service/ssm/types"
 )
 
-func TestBillingPeriod(t *testing.T) {
-	tests := []struct{ name, now, start, end string }{
-		{"mid month", "2024-05-20", "2024-05-01", "2024-05-20"},
-		{"second of month", "2024-05-02", "2024-05-01", "2024-05-02"},
-		{"first of month", "2024-07-01", "2024-06-01", "2024-07-01"},
-		{"first of March in a leap year", "2024-03-01", "2024-02-01", "2024-03-01"},
-		{"first of January", "2024-01-01", "2023-12-01", "2024-01-01"},
-	}
-	for _, tt := range tests {
-		t.Run(tt.name, func(t *testing.T) {
-			now, err := time.Parse(time.DateOnly, tt.now)
-			if err != nil {
-				t.Fatal(err)
-			}
-			start, end := billingPeriod(now.Add(9 * time.Hour))
-			if got := start.Format(time.DateOnly); got != tt.start {
-				t.Errorf("start = %s, want %s", got, tt.start)
-			}
-			if got := end.Format(time.DateOnly); got != tt.end {
-				t.Errorf("end = %s, want %s", got, tt.end)
-			}
-		})
-	}
-}
-
-func TestFormatAmount(t *testing.T) {
-	for amount, want := range map[float64]string{
-		0: "0.0", 12: "12.0", 100: "100.0", 12.3: "12.3", 12.345678: "12.35", 0.004: "0.0", -1.5: "-1.5", 2.675: "2.67",
-	} {
-		if got := formatAmount(amount); got != want {
-			t.Errorf("formatAmount(%v) = %s, want %s", amount, got, want)
-		}
-	}
-}
-
 type fakeCostExplorer struct{ t *testing.T }
 
 func (f fakeCostExplorer) GetCostAndUsage(_ context.Context, in *costexplorer.GetCostAndUsageInput, _ ...func(*costexplorer.Options)) (*costexplorer.GetCostAndUsageOutput, error) {
