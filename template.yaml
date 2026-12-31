@@ -6,6 +6,7 @@ Parameters:
   WebhookUrlParameterName:
     Type: String
     Description: Name of the SSM parameter that holds the Slack webhook URL
+    Default: /Slack/Billing/WebhookUrl
     AllowedPattern: ^/.+$
     ConstraintDescription: must start with "/"
 

@@ -1,17 +1,8 @@
 version = 0.1
 
-[dev.deploy.parameters]
-stack_name = "notify-billing-dev"
+[default.deploy.parameters]
+stack_name = "notify-billing"
 region = "ap-northeast-1"
 resolve_s3 = true
 capabilities = "CAPABILITY_IAM"
 confirm_changeset = true
-parameter_overrides = "WebhookUrlParameterName=/Slack/dev/Billing/WebhookUrl"
-
-[prod.deploy.parameters]
-stack_name = "notify-billing-prod"
-region = "ap-northeast-1"
-resolve_s3 = true
-capabilities = "CAPABILITY_IAM"
-confirm_changeset = true
-parameter_overrides = "WebhookUrlParameterName=/Slack/prod/Billing/WebhookUrl"
