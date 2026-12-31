@@ -2,5 +2,5 @@
 .aws-sam/
 
 # Go build output
-/bootstrap
-/notify-billing
+/src/bootstrap
+/src/src
